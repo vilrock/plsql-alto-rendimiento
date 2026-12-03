@@ -1,0 +1,14 @@
+
+1 row created.
+
+  FROM PRODUCTO p
+       *
+ERROR at line 3:
+ORA-30926: The operation attempted to update the same row (rowid:
+'AAASABAAYAAAAAcAAk') twice.
+Help: https://docs.oracle.com/error-help/db/ora-30926/
+
+
+
+Rollback complete.
+

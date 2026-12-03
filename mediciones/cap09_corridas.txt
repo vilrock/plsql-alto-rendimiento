@@ -1,0 +1,60 @@
+Grant succeeded.
+Grant succeeded.
+Table created.
+Function created.
+Function created.
+No errors.
+######## corrida 1
+A COMMIT al final: 34.44 s, undo antes del COMMIT 164 MB, espera log file sync 0
+== A
+tiempo (s): 34.47
+cpu (s): 15.35
+redo size: 535635800
+user commits: 1
+B COMMIT por lote: 30.09 s, undo maximo por lote 1.5 MB, espera log file sync 0
+== B
+tiempo (s): 30.12
+cpu (s): 12.39
+redo size: 535719736
+user commits: 200
+######## corrida 2
+A COMMIT al final: 26.97 s, undo antes del COMMIT 164 MB, espera log file sync 0
+== A
+tiempo (s): 26.97
+cpu (s): 11.16
+redo size: 535685192
+user commits: 1
+B COMMIT por lote: 28.75 s, undo maximo por lote 1.5 MB, espera log file sync 0
+== B
+tiempo (s): 28.77
+cpu (s): 12.00
+redo size: 535687004
+user commits: 200
+######## proceso reanudable
+-- primera corrida, se corta en el lote 5
+Empieza despues de ID_VENTA 0, filas ya procesadas 0
+DECLARE
+*
+ERROR at line 1:
+ORA-20001: Corte simulado en el lote 5
+ORA-06512: at line 50
+CON_IMPORTE
+-----------
+     200000
+ULTIMO_ID_VENTA FILAS_PROCESADAS
+--------------- ----------------
+	  50000 	  200000
+-- segunda corrida, sin corte
+Empieza despues de ID_VENTA 50000, filas ya procesadas 200000
+Termino: 2000000 filas en total, 36 lotes en esta corrida
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+######## COMMIT por fila
+C COMMIT por fila: 121.66 s, espera log file sync 0 s
+== C
+tiempo (s): 121.68
+cpu (s): 88.18
+redo size: 1074554292
+user commits: 2000000
+######## fin

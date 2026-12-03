@@ -1,0 +1,61 @@
+== cap01_a_fila_por_fila 02:05:58
+A fila por fila: 2000000 filas en 186.56 s
+
+PL/SQL procedure successfully completed.
+
+
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+
+== cap01_b_fila_por_fila_con_join 02:09:36
+B fila por fila con join: 2000000 filas en 60.9 s
+
+PL/SQL procedure successfully completed.
+
+
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+
+== cap01_c_por_lotes 02:11:06
+C por lotes: 2000000 filas en 42.38 s
+
+PL/SQL procedure successfully completed.
+
+
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+
+== cap01_d_una_sentencia 02:12:17
+D una sentencia: 2000000 filas en 88.74 s
+
+PL/SQL procedure successfully completed.
+
+
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+
+== cap01_e_merge 02:14:21
+E merge: 2000000 filas en 410.68 s
+
+PL/SQL procedure successfully completed.
+
+
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+
+== cap01_f_update_sobre_join 02:21:40
+F update sobre join: 2000000 filas en 28.8 s
+
+PL/SQL procedure successfully completed.
+
+
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+
+== fin 02:22:45

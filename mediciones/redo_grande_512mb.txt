@@ -1,0 +1,194 @@
+######## corrida 1
+== A
+tiempo (s): 124.93
+cpu (s): 124.35
+physical reads: 59
+redo size: 535833932
+espera por cambio de archivo de redo (s): .1
+resmgr:cpu quantum				   3	     .4
+log file switch (private strand flush in	   1	     .1
+db file sequential read 			  51	      0
+db file scattered read				   4	      0
+== B
+tiempo (s): 78.49
+cpu (s): 47.94
+physical reads: 339
+redo size: 535647080
+espera por cambio de archivo de redo (s): .1
+free buffer waits				1970	   30.5
+log file switch (private strand flush in	   1	     .1
+db file scattered read				  13	      0
+db file sequential read 			  19	      0
+log file sync					   2	      0
+== C
+tiempo (s): 141.92
+cpu (s): 13.68
+physical reads: 8
+redo size: 535625828
+espera por cambio de archivo de redo (s): 126.2
+log file switch (checkpoint incomplete) 	   2	    126
+free buffer waits				 211	    2.2
+log file switch completion			   2	     .2
+log file sync					   2	      0
+db file sequential read 			   9	      0
+== D
+tiempo (s): 190.01
+cpu (s): 32.18
+physical reads: 501
+redo size: 964213140
+espera por cambio de archivo de redo (s): 112.3
+log file switch (checkpoint incomplete) 	   2	  112.2
+free buffer waits				1446	   45.1
+resmgr:cpu quantum				   4	     .8
+db file sequential read 			 162	     .1
+log file switch completion			   1	     .1
+db file scattered read				   6	      0
+== E
+tiempo (s): 96.47
+cpu (s): 12.42
+physical reads: 13058
+redo size: 535626224
+espera por cambio de archivo de redo (s): 64.8
+log file switch (checkpoint incomplete) 	   1	   64.8
+free buffer waits				1416	   14.4
+direct path write temp				 421	    4.7
+direct path read temp				 421	     .5
+log file sync					   2	      0
+== F
+tiempo (s): 70.54
+cpu (s): 13.23
+physical reads: 0
+redo size: 535640676
+espera por cambio de archivo de redo (s): .1
+log file switch (private strand flush in	   1	     .1
+log buffer space				   3	      0
+log file sync					   1	      0
+== G
+tiempo (s): 105.33
+cpu (s): 11.59
+physical reads: 1
+redo size: 535622200
+espera por cambio de archivo de redo (s): 93.4
+log file switch (checkpoint incomplete) 	   1	   93.3
+log buffer space				  35	     .3
+resmgr:cpu quantum				   3	     .1
+log file switch completion			   1	     .1
+log file sync					   2	      0
+== CARGA_ORIGINAL
+tiempo (s): 99.72
+cpu (s): 86.71
+physical reads: 1713
+redo size: 945936304
+espera por cambio de archivo de redo (s): 12.8
+log file switch (checkpoint incomplete) 	   1	   12.7
+log file switch (private strand flush in	   1	     .1
+db file scattered read				 105	     .1
+db file sequential read 			  59	      0
+log file sync					   2	      0
+== CARGA_FINAL
+tiempo (s): 15.82
+cpu (s): 5.63
+physical reads: 375
+redo size: 239771368
+espera por cambio de archivo de redo (s): 0
+db file sequential read 			  48	      0
+log buffer space				   3	      0
+db file scattered read				  13	      0
+log file sync					   2	      0
+######## corrida 2
+== A
+tiempo (s): 96.50
+cpu (s): 84.22
+physical reads: 10
+redo size: 535627812
+espera por cambio de archivo de redo (s): 12.2
+log file switch (checkpoint incomplete) 	   1	   12.2
+db file sequential read 			   6	      0
+log file sync					   1	      0
+db file scattered read				   1	      0
+== B
+tiempo (s): 39.69
+cpu (s): 35.85
+physical reads: 331
+redo size: 535653820
+espera por cambio de archivo de redo (s): .2
+log file switch (checkpoint incomplete) 	   1	     .1
+log file switch completion			   1	     .1
+db file scattered read				  13	      0
+log file sync					   1	      0
+== C
+tiempo (s): 61.95
+cpu (s): 12.06
+physical reads: 32
+redo size: 535625104
+espera por cambio de archivo de redo (s): 50
+log file switch (checkpoint incomplete) 	   1	     50
+log buffer space				   3	      0
+log file sync					   2	      0
+db file sequential read 			  33	      0
+== D
+tiempo (s): 156.15
+cpu (s): 21.12
+physical reads: 77
+redo size: 964257080
+espera por cambio de archivo de redo (s): 16.1
+log file switch (checkpoint incomplete) 	   1	     16
+log buffer space				  33	     .3
+log file switch (private strand flush in	   1	     .1
+db file sequential read 			  87	     .1
+log file sync					   1	      0
+== E
+tiempo (s): 94.07
+cpu (s): 13.85
+physical reads: 13057
+redo size: 535623676
+espera por cambio de archivo de redo (s): 36.8
+free buffer waits				3926	   40.2
+log file switch (checkpoint incomplete) 	   1	   36.8
+direct path write temp				 421	    3.4
+direct path read temp				 421	     .5
+log buffer space				  17	     .2
+db file sequential read 			  13	      0
+== F
+tiempo (s): 127.12
+cpu (s): 8.46
+physical reads: 2
+redo size: 535625308
+espera por cambio de archivo de redo (s): 58
+log file switch (checkpoint incomplete) 	   1	     58
+free buffer waits				1052	   10.7
+log buffer space				  44	     .2
+log file sync					   2	      0
+== G
+tiempo (s): 83.79
+cpu (s): 9.13
+physical reads: 3
+redo size: 535615188
+espera por cambio de archivo de redo (s): 35.3
+free buffer waits				3824	   39.1
+log file switch (checkpoint incomplete) 	   1	   35.3
+log buffer space				  68	     .5
+log file sync					   2	      0
+db file sequential read 			   5	      0
+== CARGA_ORIGINAL
+tiempo (s): 83.54
+cpu (s): 83.36
+physical reads: 2608
+redo size: 944052512
+espera por cambio de archivo de redo (s): .1
+log file switch completion			   2	     .1
+direct path read				  30	     .1
+log file sync					   2	      0
+db file sequential read 			  30	      0
+== CARGA_FINAL
+tiempo (s): 9.42
+cpu (s): 6.90
+physical reads: 2600
+redo size: 239317596
+espera por cambio de archivo de redo (s): 2.4
+log file switch (private strand flush in	   1	    2.4
+db file scattered read				  36	     .1
+log file sync					   2	      0
+log buffer space				   5	      0
+db file sequential read 			  24	      0
+######## fin

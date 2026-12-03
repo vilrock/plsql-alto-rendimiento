@@ -1,0 +1,6 @@
+######## ABRIR
+Sesion 2: pude bloquear 1000 de los 1000 trabajos
+Sesion 1: abri el cursor sin traer filas; espero 5 s sin COMMIT
+######## TRAER
+Sesion 2: pude bloquear 950 de los 1000 trabajos
+Sesion 1: abri el cursor y traje 50 filas; espero 5 s sin COMMIT

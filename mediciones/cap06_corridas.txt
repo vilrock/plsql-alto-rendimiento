@@ -1,0 +1,115 @@
+200000 rows created.
+500 rows created.
+######## corrida 1
+A fila por fila con excepcion: 11.14 s
+== A
+tiempo (s): 11.16
+cpu (s): 6.32
+execute count: 205063
+redo size: 117281160
+session logical reads: 1072626
+  CARGADAS
+    198503
+CODIGO_ERROR	  FILAS
+       -2291	   1000
+       -2290	    500
+	  -1	    497
+no rows selected
+C FORALL con SAVE EXCEPTIONS: 3.22 s
+== C
+tiempo (s): 3.26
+cpu (s): 1.98
+execute count: 2689
+redo size: 45585540
+session logical reads: 730434
+  CARGADAS
+    198503
+CODIGO_ERROR	  FILAS
+       -2291	   1000
+       -2290	    500
+	  -1	    497
+no rows selected
+D INSERT SELECT con LOG ERRORS: 198503 filas en 2.92 s
+== D
+tiempo (s): 2.93
+cpu (s): 1.53
+execute count: 4509
+redo size: 49816044
+session logical reads: 754628
+  CARGADAS
+    198503
+no rows selected
+CODIGO_ERROR	  FILAS
+	   1	    497
+	2290	    500
+	2291	   1000
+######## corrida 2
+A fila por fila con excepcion: 9.58 s
+== A
+tiempo (s): 9.59
+cpu (s): 6.39
+execute count: 205010
+redo size: 117379872
+session logical reads: 1073247
+  CARGADAS
+    198503
+CODIGO_ERROR	  FILAS
+       -2291	   1000
+       -2290	    500
+	  -1	    497
+no rows selected
+C FORALL con SAVE EXCEPTIONS: 2.96 s
+== C
+tiempo (s): 2.99
+cpu (s): 1.50
+execute count: 2549
+redo size: 45576200
+session logical reads: 729385
+  CARGADAS
+    198503
+CODIGO_ERROR	  FILAS
+       -2291	   1000
+       -2290	    500
+	  -1	    497
+no rows selected
+D INSERT SELECT con LOG ERRORS: 198503 filas en 3.52 s
+== D
+tiempo (s): 3.53
+cpu (s): 2.15
+execute count: 4506
+redo size: 49851444
+session logical reads: 754461
+  CARGADAS
+    198503
+no rows selected
+CODIGO_ERROR	  FILAS
+	   1	    497
+	2290	    500
+	2291	   1000
+######## FORALL sin SAVE EXCEPTIONS
+Error: ORA-02290: check constraint (LIBRO.CK_VENTA_NUEVA_CANTIDAD) violated
+Filas del lote: 10000, filas que quedaron insertadas: 6
+######## mensajes guardados con SAVE EXCEPTIONS
+C FORALL con SAVE EXCEPTIONS: 3.26 s
+CODIGO_ERROR MENSAJE
+------------ --------------------------------------------------------------------------------------------------------------
+       -2291 ORA-02291: integrity constraint (.) violated - parent key not found
+       -2290 ORA-02290: check constraint (.) violated
+	  -1 ORA-00001: unique constraint (.) violated on table . columns ()
+ SECUENCIA CODIGO_ERROR
+---------- ------------
+    200001	     -1
+    200002	     -1
+    200003	     -1
+    200004	     -1
+    200005	     -1
+######## mensajes con LOG ERRORS
+D INSERT SELECT con LOG ERRORS: 198503 filas en 3.29 s
+ORA_ERR_NUMBER$ ORA_ERR_MESG$
+--------------- ----------------------------------------------------------------------------------------------------
+	   2290 ORA-02290: check constraint (LIBRO.CK_VENTA_NUEVA_CANTIDAD) violated
+	   2291 ORA-02291: integrity constraint (LIBRO.FK_VENTA_NUEVA_PRODUCTO) violated - parent key not found
+	      1 ORA-00001: unique constraint (LIBRO.PK_VENTA_NUEVA) violated on table LIBRO.VENTA_NUEVA columns (ID_
+		VENTA, NRO_LINEA)
+		ORA-03301: (ORA-00001 details) row with column values (ID_VENTA:100044, NRO_LINEA:1) already exists
+######## fin

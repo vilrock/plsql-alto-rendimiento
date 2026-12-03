@@ -1,0 +1,125 @@
+######## corrida 1
+UPDATE por lotes de 10: 2000000 filas en 44.12 s
+== U_10
+tiempo (s): 44.15
+cpu (s): 26.69
+execute count: 200066
+redo size: 535650916
+session logical reads: 2591039
+UPDATE por lotes de 100: 2000000 filas en 32.4 s
+== U_100
+tiempo (s): 32.42
+cpu (s): 13.50
+execute count: 20007
+redo size: 535635708
+session logical reads: 2855875
+UPDATE por lotes de 1000: 2000000 filas en 29.03 s
+== U_1000
+tiempo (s): 29.05
+cpu (s): 12.20
+execute count: 2007
+redo size: 535634404
+session logical reads: 2543828
+UPDATE por lotes de 10000: 2000000 filas en 28.78 s
+== U_10000
+tiempo (s): 28.81
+cpu (s): 11.40
+execute count: 207
+redo size: 535636204
+session logical reads: 2356031
+UPDATE por lotes de 100000: 2000000 filas en 30.65 s
+== U_100000
+tiempo (s): 30.67
+cpu (s): 13.52
+execute count: 27
+redo size: 535649484
+session logical reads: 2338066
+INSERT fila por fila: 2000000 filas en 45.84 s
+== I_fila
+tiempo (s): 45.85
+cpu (s): 30.09
+execute count: 2000094
+redo size: 607361464
+session logical reads: 2164655
+INSERT con FORALL: 2000000 filas en 9.22 s
+== I_forall
+tiempo (s): 9.26
+cpu (s): 4.19
+execute count: 363
+redo size: 92042164
+session logical reads: 108138
+INSERT SELECT: 2000000 filas en 4.07 s
+== I_select
+tiempo (s): 4.09
+cpu (s): 1.05
+execute count: 46
+redo size: 92018424
+session logical reads: 106317
+######## corrida 2
+UPDATE por lotes de 10: 2000000 filas en 34.62 s
+== U_10
+tiempo (s): 34.64
+cpu (s): 17.76
+execute count: 200030
+redo size: 535679828
+session logical reads: 2591651
+UPDATE por lotes de 100: 2000000 filas en 31.03 s
+== U_100
+tiempo (s): 31.05
+cpu (s): 14.35
+execute count: 20007
+redo size: 535634364
+session logical reads: 2855876
+UPDATE por lotes de 1000: 2000000 filas en 27.62 s
+== U_1000
+tiempo (s): 27.64
+cpu (s): 12.06
+execute count: 2007
+redo size: 535649208
+session logical reads: 2544218
+UPDATE por lotes de 10000: 2000000 filas en 29.68 s
+== U_10000
+tiempo (s): 29.70
+cpu (s): 12.08
+execute count: 211
+redo size: 535661908
+session logical reads: 2356860
+UPDATE por lotes de 100000: 2000000 filas en 29.34 s
+== U_100000
+tiempo (s): 29.36
+cpu (s): 12.22
+execute count: 33
+redo size: 535695672
+session logical reads: 2339270
+INSERT fila por fila: 2000000 filas en 46.19 s
+== I_fila
+tiempo (s): 46.20
+cpu (s): 30.16
+execute count: 2000016
+redo size: 607411856
+session logical reads: 2164745
+INSERT con FORALL: 2000000 filas en 5.57 s
+== I_forall
+tiempo (s): 5.59
+cpu (s): 3.03
+execute count: 210
+redo size: 92038440
+session logical reads: 106675
+INSERT SELECT: 2000000 filas en 3.99 s
+== I_select
+tiempo (s): 4.00
+cpu (s): 1.04
+execute count: 10
+redo size: 92019560
+session logical reads: 106281
+######## SQL%BULK_ROWCOUNT
+Total de filas: 600
+Producto 1: 200 filas
+Producto 2: 200 filas
+Producto 99999: 0 filas
+Producto 3: 200 filas
+######## coleccion con huecos
+Elementos: 3, primero: 1, ultimo: 4
+Con 1 .. COUNT: ORA-22160: element at index [2] does not exist
+Con INDICES OF: 3 filas
+######## fin

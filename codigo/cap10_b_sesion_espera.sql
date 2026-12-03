@@ -1,0 +1,10 @@
+SET SERVEROUTPUT ON
+
+DECLARE
+  l_inicio PLS_INTEGER := DBMS_UTILITY.GET_TIME;
+BEGIN
+  UPDATE PRODUCTO SET PRECIO_LISTA = PRECIO_LISTA WHERE ID_PRODUCTO = 1;
+  DBMS_OUTPUT.PUT_LINE('Sesion 2: pude actualizar el producto 1 despues de esperar ' || (DBMS_UTILITY.GET_TIME - l_inicio) / 100 || ' s');
+  ROLLBACK;
+END;
+/

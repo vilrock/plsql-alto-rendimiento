@@ -1,0 +1,20 @@
+SET SERVEROUTPUT ON
+
+DECLARE
+  l_inicio PLS_INTEGER := DBMS_UTILITY.GET_TIME;
+  l_espera_inicial NUMBER := ESPERA_COMMIT_CS;
+BEGIN
+  FOR r IN (
+    SELECT v.ROWID AS rid, ROUND(v.CANTIDAD * v.PRECIO_UNITARIO * (1 - c.PORC_DESCUENTO / 100), 2) AS importe
+    FROM VENTA_DETALLE v
+    JOIN PRODUCTO p ON p.ID_PRODUCTO = v.ID_PRODUCTO
+    JOIN CATEGORIA c ON c.ID_CATEGORIA = p.ID_CATEGORIA
+  ) LOOP
+    UPDATE VENTA_DETALLE
+    SET IMPORTE = r.importe
+    WHERE ROWID = r.rid;
+    COMMIT;
+  END LOOP;
+  DBMS_OUTPUT.PUT_LINE('C COMMIT por fila: ' || (DBMS_UTILITY.GET_TIME - l_inicio) / 100 || ' s, espera log file sync ' || (ESPERA_COMMIT_CS - l_espera_inicial) / 100 || ' s');
+END;
+/

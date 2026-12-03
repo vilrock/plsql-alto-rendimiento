@@ -1,0 +1,173 @@
+######## corrida 1
+A resumen con bucle: 10000 filas en 7.59 s
+== A
+tiempo (s): 7.64
+cpu (s): 6.64
+execute count: 20065
+parse count (total): 38
+physical reads: 5523
+redo size: 6164772
+session logical reads: 2163969
+user commits: 1
+ PRODUCTOS SUMA_PRECIOS
+---------- ------------
+     10000   2507563.46
+ROTAC  PRODUCTOS    IMPORTE
+----- ---------- ----------
+ALTA	    2422  401062417
+BAJA	    2603  301683343
+MEDIA	    4975  697970386
+B resumen con INSERT SELECT: 10000 filas en .36 s
+== B
+tiempo (s): 0.38
+cpu (s): 0.37
+execute count: 12
+parse count (total): 11
+physical reads: 5
+redo size: 1123316
+session logical reads: 13283
+user commits: 1
+ PRODUCTOS SUMA_PRECIOS
+---------- ------------
+     10000   2507563.46
+ROTAC  PRODUCTOS    IMPORTE
+----- ---------- ----------
+ALTA	    2422  401062417
+BAJA	    2603  301683343
+MEDIA	    4975  697970386
+C carga con bucle: 10000 actualizados y 50000 insertados en 6.82 s
+== C
+tiempo (s): 6.85
+cpu (s): 1.88
+execute count: 120019
+parse count (total): 15
+physical reads: 7
+redo size: 32784616
+session logical reads: 360718
+user commits: 1
+ PRODUCTOS SUMA_PRECIOS
+---------- ------------
+     60000   15086422.5
+no rows selected
+D carga con MERGE: 60000 filas en .51 s
+== D
+tiempo (s): 0.51
+cpu (s): 0.15
+execute count: 8
+parse count (total): 8
+physical reads: 0
+redo size: 6132832
+session logical reads: 14367
+user commits: 1
+ PRODUCTOS SUMA_PRECIOS
+---------- ------------
+     60000   15086422.5
+no rows selected
+######## corrida 2
+A resumen con bucle: 10000 filas en 3.33 s
+== A
+tiempo (s): 3.35
+cpu (s): 3.33
+execute count: 20010
+parse count (total): 11
+physical reads: 4
+redo size: 5766212
+session logical reads: 2159653
+user commits: 1
+ PRODUCTOS SUMA_PRECIOS
+---------- ------------
+     10000   2507563.46
+ROTAC  PRODUCTOS    IMPORTE
+----- ---------- ----------
+ALTA	    2422  401062417
+BAJA	    2603  301683343
+MEDIA	    4975  697970386
+B resumen con INSERT SELECT: 10000 filas en .65 s
+== B
+tiempo (s): 0.68
+cpu (s): 0.42
+execute count: 11
+parse count (total): 10
+physical reads: 5
+redo size: 1123448
+session logical reads: 13562
+user commits: 1
+ PRODUCTOS SUMA_PRECIOS
+---------- ------------
+     10000   2507563.46
+ROTAC  PRODUCTOS    IMPORTE
+----- ---------- ----------
+ALTA	    2422  401062417
+BAJA	    2603  301683343
+MEDIA	    4975  697970386
+C carga con bucle: 10000 actualizados y 50000 insertados en 3.43 s
+== C
+tiempo (s): 3.44
+cpu (s): 2.46
+execute count: 120007
+parse count (total): 10
+physical reads: 0
+redo size: 29764124
+session logical reads: 355026
+user commits: 1
+ PRODUCTOS SUMA_PRECIOS
+---------- ------------
+     60000   15086422.5
+no rows selected
+D carga con MERGE: 60000 filas en .14 s
+== D
+tiempo (s): 0.16
+cpu (s): 0.14
+execute count: 7
+parse count (total): 7
+physical reads: 0
+redo size: 6134888
+session logical reads: 14340
+user commits: 1
+ PRODUCTOS SUMA_PRECIOS
+---------- ------------
+     60000   15086422.5
+no rows selected
+######## cap03_e_error_ora01779
+
+100 rows updated.
+
+
+Rollback complete.
+
+######## cap03_f_merge_promocion
+
+100 rows merged.
+
+
+Rollback complete.
+
+######## cap03_g_error_ora30926
+
+1 row created.
+
+MERGE INTO PRODUCTO p
+*
+ERROR at line 1:
+ORA-30926: The operation attempted to update the same row (rowid:
+'AAASABAAYAAAAAcAAk') twice.
+Help: https://docs.oracle.com/error-help/db/ora-30926/
+
+
+
+Rollback complete.
+
+######## cap03_h_update_con_clave_unica
+
+Table altered.
+
+
+100 rows updated.
+
+
+Rollback complete.
+
+
+Table altered.
+
+######## fin

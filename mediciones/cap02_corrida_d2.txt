@@ -1,0 +1,60 @@
+
+PL/SQL procedure successfully completed.
+
+
+2000000 rows updated.
+
+
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	4cy9wcstqvdmf, child number 0
+-------------------------------------
+UPDATE /*+ GATHER_PLAN_STATISTICS */ VENTA_DETALLE v SET v.IMPORTE =
+ROUND(v.CANTIDAD * v.PRECIO_UNITARIO * (1 - (	SELECT c.PORC_DESCUENTO
+  FROM PRODUCTO p   JOIN CATEGORIA c ON c.ID_CATEGORIA = p.ID_CATEGORIA
+  WHERE p.ID_PRODUCTO = v.ID_PRODUCTO ) / 100), 2)
+
+Plan hash value: 1464247889
+
+---------------------------------------------------------------------------------------------------------
+| Id  | Operation		      | Name	      | Starts | E-Rows | A-Rows |   A-Time   | Buffers |
+---------------------------------------------------------------------------------------------------------
+|   0 | UPDATE STATEMENT	      | 	      |      1 |	|      0 |00:00:54.40 |      11M|
+|   1 |  UPDATE 		      | VENTA_DETALLE |      1 |	|      0 |00:00:54.40 |      11M|
+|   2 |   TABLE ACCESS FULL	      | VENTA_DETALLE |      1 |   2000K|   2000K|00:00:00.95 |   10679 |
+|   3 |   NESTED LOOPS		      | 	      |   1796K|      1 |   1796K|00:00:09.56 |    7412K|
+|   4 |    TABLE ACCESS BY INDEX ROWID| PRODUCTO      |   1796K|      1 |   1796K|00:00:04.69 |    3820K|
+|*  5 |     INDEX UNIQUE SCAN	      | PK_PRODUCTO   |   1796K|      1 |   1796K|00:00:02.58 |    2023K|
+|   6 |    TABLE ACCESS BY INDEX ROWID| CATEGORIA     |   1796K|      1 |   1796K|00:00:03.73 |    3592K|
+|*  7 |     INDEX UNIQUE SCAN	      | PK_CATEGORIA  |   1796K|      1 |   1796K|00:00:01.74 |    1796K|
+---------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   5 - access("P"."ID_PRODUCTO"=:B1)
+   7 - access("C"."ID_CATEGORIA"="P"."ID_CATEGORIA")
+
+
+28 rows selected.
+
+
+Commit complete.
+
+== D2
+tiempo (s): 54.45
+cpu (s): 29.59
+execute count: 20
+parse count (total): 18
+physical reads: 0
+redo size: 964252172
+session logical reads: 11690732
+user commits: 1
+
+PL/SQL procedure successfully completed.
+
+
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+

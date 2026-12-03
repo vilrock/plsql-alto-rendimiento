@@ -1,0 +1,17 @@
+Carga final: 497003 ventas cargadas y 3497 rechazadas en 36.3 s
+EVENT					 TOTAL_WAITS   SEGUNDOS
+---------------------------------------- ----------- ----------
+log file switch (checkpoint incomplete) 	  24	   18.9
+log file switch completion			  24	     .6
+events in waitclass Other			 196	      0
+log file sync					   2	      0
+db file sequential read 			  21	      0
+Disk file operations I/O			   4	      0
+6 rows selected.
+
+Session altered.
+
+
+	 1	   10	       1
+	 2	   10	       1
+

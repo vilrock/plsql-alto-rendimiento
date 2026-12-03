@@ -1,0 +1,6 @@
+SET HEADING OFF FEEDBACK OFF
+
+SELECT 'espera por cambio de archivo de redo (s): ' || ROUND(NVL(SUM(TIME_WAITED_MICRO), 0) / 1000000, 1)
+FROM V$SESSION_EVENT
+WHERE SID = SYS_CONTEXT('USERENV', 'SID')
+AND EVENT LIKE 'log file switch%';

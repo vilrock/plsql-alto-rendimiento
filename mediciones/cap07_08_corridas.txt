@@ -1,0 +1,149 @@
+######## compilar
+CREATE OR REPLACE TYPE TY_PRECIO AS OBJECT (
+*
+ERROR at line 1:
+ORA-02303: Cannot DROP or REPLACE a type with type or table dependents.
+Help: https://docs.oracle.com/error-help/db/ora-02303/
+Type created.
+Package created.
+Package body created.
+No errors.
+######## anchos del tipo contra la tabla
+ATRIBUTO	TIPO_EN_TYPE	     TIPO_EN_TABLA	  REVISION
+--------------- -------------------- -------------------- ----------
+ID_PRODUCTO	NUMBER(10,0)	     NUMBER(10,0)	  OK
+NOMBRE		VARCHAR2(100)	     VARCHAR2(100)	  OK
+ID_CATEGORIA	NUMBER(5,0)	     NUMBER(5,0)	  OK
+PRECIO_LISTA	NUMBER(12,2)	     NUMBER(12,2)	  OK
+######## NOCOPY
+IN: 50 llamadas en 0 s
+IN OUT: 50 llamadas en 0 s
+IN OUT NOCOPY: 50 llamadas en 0 s
+IN: 50 llamadas en 0 s
+IN OUT: 50 llamadas en 0 s
+IN OUT NOCOPY: 50 llamadas en 0 s
+######## corrida 1
+A una llamada por fila: 60000 llamadas en 3.2 s
+== A
+tiempo (s): 3.22
+cpu (s): 2.41
+execute count: 110007
+redo size: 29765904
+session logical reads: 335018
+productos 60000 suma 15086422.47
+B lote con FORALL: 6 llamadas en .55 s
+== B
+tiempo (s): 0.56
+cpu (s): 0.40
+execute count: 19
+redo size: 6139444
+session logical reads: 81874
+productos 60000 suma 15086422.47
+C FORALL con MERGE por fila: 6 llamadas en 3.08 s
+== C
+tiempo (s): 3.10
+cpu (s): 1.05
+execute count: 15
+redo size: 28726916
+session logical reads: 341335
+productos 60000 suma 15086422.47
+D MERGE con TABLE(coleccion): 6 llamadas en 1.9 s
+== D
+tiempo (s): 1.92
+cpu (s): 0.63
+execute count: 16
+redo size: 16495016
+session logical reads: 112041
+productos 60000 suma 15086422.47
+######## corrida 2
+A una llamada por fila: 60000 llamadas en 3.02 s
+== A
+tiempo (s): 3.03
+cpu (s): 1.87
+execute count: 110007
+redo size: 29763824
+session logical reads: 335033
+productos 60000 suma 15086422.47
+B lote con FORALL: 6 llamadas en .27 s
+== B
+tiempo (s): 0.29
+cpu (s): 0.27
+execute count: 19
+redo size: 6136848
+session logical reads: 81201
+productos 60000 suma 15086422.47
+C FORALL con MERGE por fila: 6 llamadas en 2.03 s
+== C
+tiempo (s): 2.04
+cpu (s): 1.15
+execute count: 13
+redo size: 28726252
+session logical reads: 341231
+productos 60000 suma 15086422.47
+D MERGE con TABLE(coleccion): 6 llamadas en 1.57 s
+== D
+tiempo (s): 1.59
+cpu (s): 0.79
+execute count: 13
+redo size: 16497488
+session logical reads: 112027
+productos 60000 suma 15086422.47
+######## estimacion de filas de TABLE()
+Session altered.
+PL/SQL procedure successfully completed.
+SQL_ID
+-------------
+4tukg9n0sk6y9
+old   1: SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR('&v_sql_id', NULL, 'ALLSTATS LAST'))
+new   1: SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY_CURSOR('4tukg9n0sk6y9', NULL, 'ALLSTATS LAST'))
+PLAN_TABLE_OUTPUT
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+SQL_ID	4tukg9n0sk6y9, child number 0
+-------------------------------------
+MERGE INTO PRODUCTO P USING TABLE(:B1 ) N ON (P.ID_PRODUCTO =
+N.ID_PRODUCTO) WHEN MATCHED THEN UPDATE SET P.PRECIO_LISTA =
+N.PRECIO_LISTA WHEN NOT MATCHED THEN INSERT (ID_PRODUCTO, NOMBRE,
+ID_CATEGORIA, PRECIO_LISTA, ESTADO) VALUES (N.ID_PRODUCTO, N.NOMBRE,
+N.ID_CATEGORIA, N.PRECIO_LISTA, 'A')
+Plan hash value: 3750279445
+---------------------------------------------------------------------------------------------
+| Id  | Operation			     | Name	| E-Rows |  OMem |  1Mem | Used-Mem |
+---------------------------------------------------------------------------------------------
+|   0 | MERGE STATEMENT 		     |		|	 |	 |	 |	    |
+|   1 |  MERGE				     | PRODUCTO |	 |	 |	 |	    |
+|   2 |   VIEW				     |		|	 |	 |	 |	    |
+|*  3 |    HASH JOIN OUTER		     |		|  10000 |  1743K|  1549K| 2174K (0)|
+|   4 |     COLLECTION ITERATOR PICKLER FETCH|		|  10000 |	 |	 |	    |
+|   5 |     TABLE ACCESS FULL		     | PRODUCTO |  10000 |	 |	 |	    |
+---------------------------------------------------------------------------------------------
+Predicate Information (identified by operation id):
+---------------------------------------------------
+   3 - access("P"."ID_PRODUCTO"=SYS_OP_ATG(VALUE(KOKBF$),1,2,2))
+Note
+-----
+   - Warning: basic plan statistics not available. These are only collected when:
+       * hint 'gather_plan_statistics' is used for the statement or
+       * parameter 'statistics_level' is set to 'ALL', at session or system level
+SQL_ID	4tukg9n0sk6y9, child number 1
+-------------------------------------
+MERGE INTO PRODUCTO P USING TABLE(:B1 ) N ON (P.ID_PRODUCTO =
+N.ID_PRODUCTO) WHEN MATCHED THEN UPDATE SET P.PRECIO_LISTA =
+N.PRECIO_LISTA WHEN NOT MATCHED THEN INSERT (ID_PRODUCTO, NOMBRE,
+ID_CATEGORIA, PRECIO_LISTA, ESTADO) VALUES (N.ID_PRODUCTO, N.NOMBRE,
+N.ID_CATEGORIA, N.PRECIO_LISTA, 'A')
+Plan hash value: 3750279445
+--------------------------------------------------------------------------------------------------------------------------------------
+| Id  | Operation			     | Name	| Starts | E-Rows | A-Rows |   A-Time	| Buffers |  OMem |  1Mem | Used-Mem |
+--------------------------------------------------------------------------------------------------------------------------------------
+|   0 | MERGE STATEMENT 		     |		|      1 |	  |	 0 |00:00:00.01 |     427 |	  |	  |	     |
+|   1 |  MERGE				     | PRODUCTO |      1 |	  |	 0 |00:00:00.01 |     427 |	  |	  |	     |
+|   2 |   VIEW				     |		|      1 |	  |	50 |00:00:00.01 |     373 |	  |	  |	     |
+|*  3 |    HASH JOIN OUTER		     |		|      1 |     50 |	50 |00:00:00.01 |     373 |  1250K|  1250K| 1700K (0)|
+|   4 |     COLLECTION ITERATOR PICKLER FETCH|		|      1 |     50 |	50 |00:00:00.01 |	0 |	  |	  |	     |
+|   5 |     TABLE ACCESS FULL		     | PRODUCTO |      1 |  10000 |  10000 |00:00:00.01 |     373 |	  |	  |	     |
+--------------------------------------------------------------------------------------------------------------------------------------
+Predicate Information (identified by operation id):
+---------------------------------------------------
+   3 - access("P"."ID_PRODUCTO"=SYS_OP_ATG(VALUE(KOKBF$),1,2,2))
+58 rows selected.
+######## fin

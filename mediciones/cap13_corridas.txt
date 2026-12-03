@@ -1,0 +1,93 @@
+######## preparar
+Table created.
+Table created.
+Index created.
+Index created.
+Table created.
+Table created.
+500000 rows created.
+500 rows created.
+Commit complete.
+PL/SQL procedure successfully completed.
+Package created.
+Package body created.
+No errors.
+######## corrida 1
+Carga original: 497003 ventas cargadas en 146.3 s
+== ORIGINAL
+tiempo (s): 146.33
+cpu (s): 84.39
+execute count: 2027009
+physical reads: 3
+redo size: 967552492
+session logical reads: 11679700
+user commits: 500500
+    VENTAS    IMPORTE
+    497003  349218937
+FILAS_RESUMEN	UNIDADES    IMPORTE
+	29821	 1494003  349218937
+MOTIVO				    FILAS
+CANTIDAD_INVALIDA		     1000
+DUPLICADO			      497
+PRODUCTO_INEXISTENTE		     2000
+Carga final: 497003 ventas cargadas y 3497 rechazadas en 25.61 s
+== FINAL
+tiempo (s): 25.62
+cpu (s): 5.82
+execute count: 7549
+physical reads: 16
+redo size: 239400068
+session logical reads: 2011050
+user commits: 6
+    VENTAS    IMPORTE
+    497003  349218937
+FILAS_RESUMEN	UNIDADES    IMPORTE
+	29821	 1494003  349218937
+MOTIVO				    FILAS
+CANTIDAD_INVALIDA		     1000
+DUPLICADO			      497
+PRODUCTO_INEXISTENTE		     2000
+######## corrida 2
+Carga original: 497003 ventas cargadas en 139.5 s
+== ORIGINAL
+tiempo (s): 139.52
+cpu (s): 80.01
+execute count: 2026835
+physical reads: 18
+redo size: 967427008
+session logical reads: 11683298
+user commits: 500500
+    VENTAS    IMPORTE
+    497003  349218937
+FILAS_RESUMEN	UNIDADES    IMPORTE
+	29821	 1494003  349218937
+MOTIVO				    FILAS
+CANTIDAD_INVALIDA		     1000
+DUPLICADO			      497
+PRODUCTO_INEXISTENTE		     2000
+Carga final: 497003 ventas cargadas y 3497 rechazadas en 24.31 s
+== FINAL
+tiempo (s): 24.32
+cpu (s): 5.83
+execute count: 7529
+physical reads: 18
+redo size: 239119660
+session logical reads: 2019397
+user commits: 6
+    VENTAS    IMPORTE
+    497003  349218937
+FILAS_RESUMEN	UNIDADES    IMPORTE
+	29821	 1494003  349218937
+MOTIVO				    FILAS
+CANTIDAD_INVALIDA		     1000
+DUPLICADO			      497
+PRODUCTO_INEXISTENTE		     2000
+######## registro de la ultima carga final
+HORA	    MENSAJE				     FILAS
+----------- ----------------------------------- ----------
+04:34:26.41 Inicio de la carga 1
+04:34:49.62 Ventas cargadas			    497003
+04:34:50.71 Resumen actualizado 		     29821
+04:34:50.71 Filas rechazadas			      3497
+04:34:50.72 Fin de la carga 1
+######## fin

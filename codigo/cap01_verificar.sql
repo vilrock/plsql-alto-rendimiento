@@ -1,0 +1,2 @@
+SELECT COUNT(*) AS filas, COUNT(IMPORTE) AS con_importe, SUM(IMPORTE) AS total_importe
+FROM VENTA_DETALLE;

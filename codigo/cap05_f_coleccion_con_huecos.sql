@@ -1,0 +1,24 @@
+SET SERVEROUTPUT ON
+
+DECLARE
+  TYPE t_ids IS TABLE OF PRODUCTO.ID_PRODUCTO%TYPE;
+  l_ids t_ids := t_ids(1, 2, 3, 4);
+BEGIN
+  l_ids.DELETE(2);
+  DBMS_OUTPUT.PUT_LINE('Elementos: ' || l_ids.COUNT || ', primero: ' || l_ids.FIRST || ', ultimo: ' || l_ids.LAST);
+
+  BEGIN
+    FORALL i IN 1 .. l_ids.COUNT
+      UPDATE PRODUCTO SET ESTADO = ESTADO WHERE ID_PRODUCTO = l_ids(i);
+    DBMS_OUTPUT.PUT_LINE('Con 1 .. COUNT: ' || SQL%ROWCOUNT || ' filas');
+  EXCEPTION
+    WHEN OTHERS THEN
+      DBMS_OUTPUT.PUT_LINE('Con 1 .. COUNT: ' || SQLERRM);
+  END;
+
+  FORALL i IN INDICES OF l_ids
+    UPDATE PRODUCTO SET ESTADO = ESTADO WHERE ID_PRODUCTO = l_ids(i);
+  DBMS_OUTPUT.PUT_LINE('Con INDICES OF: ' || SQL%ROWCOUNT || ' filas');
+  ROLLBACK;
+END;
+/

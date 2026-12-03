@@ -1,0 +1,83 @@
+######## corrida 1
+== A
+tiempo (s): 103.62
+cpu (s): 87.60
+redo size: 535637284
+espera por cambio de archivo de redo (s): 15.8
+== B
+tiempo (s): 50.48
+cpu (s): 35.50
+redo size: 535662032
+espera por cambio de archivo de redo (s): 15
+== C
+tiempo (s): 28.72
+cpu (s): 12.01
+redo size: 535639552
+espera por cambio de archivo de redo (s): 16.4
+== D
+tiempo (s): 54.05
+cpu (s): 23.10
+redo size: 964237080
+espera por cambio de archivo de redo (s): 31
+== F
+tiempo (s): 25.04
+cpu (s): 9.99
+redo size: 535656240
+espera por cambio de archivo de redo (s): 15.1
+== G
+tiempo (s): 28.60
+cpu (s): 10.36
+redo size: 535662184
+espera por cambio de archivo de redo (s): 18.2
+== CARGA_ORIGINAL
+tiempo (s): 149.12
+cpu (s): 89.34
+redo size: 998426240
+espera por cambio de archivo de redo (s): 59.5
+== CARGA_FINAL
+tiempo (s): 34.00
+cpu (s): 12.79
+redo size: 239496372
+espera por cambio de archivo de redo (s): 19.3
+######## corrida 2
+== A
+tiempo (s): 94.97
+cpu (s): 77.63
+redo size: 535676668
+espera por cambio de archivo de redo (s): 16.5
+== B
+tiempo (s): 51.24
+cpu (s): 34.84
+redo size: 535676736
+espera por cambio de archivo de redo (s): 16.1
+== C
+tiempo (s): 30.48
+cpu (s): 12.43
+redo size: 535664932
+espera por cambio de archivo de redo (s): 17.7
+== D
+tiempo (s): 56.13
+cpu (s): 25.61
+redo size: 964295192
+espera por cambio de archivo de redo (s): 30.2
+== F
+tiempo (s): 26.25
+cpu (s): 9.87
+redo size: 535660124
+espera por cambio de archivo de redo (s): 16.4
+== G
+tiempo (s): 25.50
+cpu (s): 9.14
+redo size: 535639256
+espera por cambio de archivo de redo (s): 16.4
+== CARGA_ORIGINAL
+tiempo (s): 143.36
+cpu (s): 78.94
+redo size: 1002390936
+espera por cambio de archivo de redo (s): 64.5
+== CARGA_FINAL
+tiempo (s): 28.43
+cpu (s): 5.96
+redo size: 239435128
+espera por cambio de archivo de redo (s): 21.2
+######## fin

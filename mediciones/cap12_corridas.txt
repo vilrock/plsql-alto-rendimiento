@@ -1,0 +1,9 @@
+Precios leidos en memoria: 60000
+######## corrida 1
+A. Una llamada por fila: 71.59 s, 60002 viajes de red, 170003 ejecuciones, 60000 productos, suma 15086422.47
+B. Arreglo enlazado de 10.000: 3.82 s, 8 viajes de red, 110007 ejecuciones, 60000 productos, suma 15086422.47
+C. Arreglos asociativos de 10.000: 1.03 s, 8 viajes de red, 34 ejecuciones, 60000 productos, suma 15086422.47
+######## corrida 2
+A. Una llamada por fila: 69.89 s, 60002 viajes de red, 170001 ejecuciones, 60000 productos, suma 15086422.47
+B. Arreglo enlazado de 10.000: 3.62 s, 8 viajes de red, 110007 ejecuciones, 60000 productos, suma 15086422.47
+C. Arreglos asociativos de 10.000: 0.48 s, 8 viajes de red, 19 ejecuciones, 60000 productos, suma 15086422.47

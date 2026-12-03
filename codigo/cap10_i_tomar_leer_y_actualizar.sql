@@ -1,0 +1,17 @@
+SET SERVEROUTPUT ON
+SET VERIFY OFF
+
+DECLARE
+  l_estado PEDIDO.ESTADO%TYPE;
+BEGIN
+  SELECT ESTADO INTO l_estado FROM PEDIDO WHERE ID_PEDIDO = 1;
+  IF l_estado = 'LIBRE' THEN
+    DBMS_SESSION.SLEEP(1);
+    UPDATE PEDIDO SET ESTADO = 'TOMADO', TOMADO_POR = &1 WHERE ID_PEDIDO = 1;
+    COMMIT;
+    DBMS_OUTPUT.PUT_LINE('Trabajador &1: vi el pedido LIBRE y lo tome');
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Trabajador &1: el pedido ya estaba tomado');
+  END IF;
+END;
+/

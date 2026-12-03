@@ -1,0 +1,18 @@
+SET SERVEROUTPUT ON
+SET VERIFY OFF
+
+BEGIN
+  UPDATE PEDIDO
+  SET ESTADO = 'TOMADO', TOMADO_POR = &1
+  WHERE ID_PEDIDO = 1
+  AND ESTADO = 'LIBRE';
+
+  IF SQL%ROWCOUNT = 1 THEN
+    DBMS_OUTPUT.PUT_LINE('Trabajador &1: tome el pedido');
+    DBMS_SESSION.SLEEP(1);
+  ELSE
+    DBMS_OUTPUT.PUT_LINE('Trabajador &1: el pedido ya estaba tomado, no hago nada');
+  END IF;
+  COMMIT;
+END;
+/

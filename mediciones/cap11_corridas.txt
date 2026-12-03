@@ -1,0 +1,89 @@
+Grant succeeded.
+######## preparar
+Sequence created.
+Table created.
+Index created.
+Package created.
+Package body created.
+No errors.
+######## A. registro en la misma transaccion
+BEGIN
+*
+ERROR at line 1:
+ORA-20002: Falla simulada despues de actualizar
+ORA-06512: at line 5
+REGISTROS_DE_PRUEBA_A
+---------------------
+		    0
+######## B. registro autonomo
+BEGIN
+*
+ERROR at line 1:
+ORA-20002: Falla simulada despues de actualizar
+ORA-06512: at line 10
+ORA-06512: at line 6
+NIVEL MENSAJE					    FILAS CORRELACION	       PILA_ERROR
+----- ---------------------------------------- ---------- -------------------- ------------------------------------------------------------------------------------------
+INFO  Inicio del proceso				  carga-precios-0412
+INFO  Precios actualizados			      100 carga-precios-0412
+ERROR El proceso fallo y se deshizo			  carga-precios-0412   ORA-20002: Falla simulada despues de actualizar
+									       ORA-06512: at line 6
+######## C. costo
+10.000 registros en la misma transaccion: .97 s
+10.000 registros autonomos: 1.86 s
+10.000 registros en la misma transaccion: .81 s
+10.000 registros autonomos: 1.34 s
+######## D. avance visible desde otra sesion
+MODULE		     ACTION
+-------------------- ----------------
+RECALCULO_IMPORTE    Lote 71 de 200
+OPNAME			      SOFAR  TOTALWORK UNITS  PORCENTAJE SEGUNDOS_RESTANTES
+------------------------ ---------- ---------- ------ ---------- ------------------
+Recalculo de importes	     710000    2000000 filas	      36		 22
+Proceso terminado: 2000000 filas
+HORA
+--------
+MENSAJE
+--------------------------------------------------------------------------------
+     FILAS
+----------
+04:22:02
+Inicio
+04:22:09
+Avance
+    500000
+HORA
+--------
+MENSAJE
+--------------------------------------------------------------------------------
+     FILAS
+----------
+04:22:18
+Avance
+   1000000
+04:22:27
+Avance
+HORA
+--------
+MENSAJE
+--------------------------------------------------------------------------------
+     FILAS
+----------
+   1500000
+04:22:36
+Avance
+   2000000
+04:22:36
+HORA
+--------
+MENSAJE
+--------------------------------------------------------------------------------
+     FILAS
+----------
+Fin
+   2000000
+6 rows selected.
+######## F. transaccion autonoma contra si misma
+La transaccion autonoma choco con su propia transaccion principal: ORA-00060:
+deadlock detected while waiting for resource
+######## fin

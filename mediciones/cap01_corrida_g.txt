@@ -1,0 +1,43 @@
+== cap01_g_merge_por_producto corrida 1 02:23:06
+G merge por producto: 2000000 filas en 27.56 s
+
+PL/SQL procedure successfully completed.
+
+
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+
+== cap01_g_merge_por_producto corrida 2 02:24:01
+G merge por producto: 2000000 filas en 24.86 s
+
+PL/SQL procedure successfully completed.
+
+
+     FILAS CON_IMPORTE TOTAL_IMPORTE
+---------- ----------- -------------
+   2000000     2000000	  1400716146
+
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 1210879307
+
+--------------------------------------------------------------------
+| Id  | Operation	      | Name	      | Rows  | Cost (%CPU)|
+--------------------------------------------------------------------
+|   0 | MERGE STATEMENT       | 	      |  2000K|  2507	(2)|
+|   1 |  MERGE		      | VENTA_DETALLE |       | 	   |
+|   2 |   VIEW		      | 	      |       | 	   |
+|   3 |    HASH JOIN	      | 	      |  2000K|  2507	(2)|
+|   4 |     HASH JOIN	      | 	      | 10000 |    18	(0)|
+|   5 |      TABLE ACCESS FULL| CATEGORIA     |    50 |     3	(0)|
+|   6 |      TABLE ACCESS FULL| PRODUCTO      | 10000 |    15	(0)|
+|   7 |     TABLE ACCESS FULL | VENTA_DETALLE |  2000K|  2482	(1)|
+--------------------------------------------------------------------
+
+14 rows selected.
+

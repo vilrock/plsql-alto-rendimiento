@@ -1,0 +1,44 @@
+######## corrida 1
+== E
+tiempo (s): 340.46
+cpu (s): 14.39
+physical reads: 15376
+redo size: 535646708
+espera por cambio de archivo de redo (s): 323
+log file switch (checkpoint incomplete) 	  55	  319.9
+direct path write temp				 496	    4.1
+log file switch completion			  55	    3.1
+direct path read temp				 496	     .2
+log buffer space				   1	      0
+== F
+tiempo (s): 26.73
+cpu (s): 9.19
+physical reads: 0
+redo size: 535647288
+espera por cambio de archivo de redo (s): 17.1
+log file switch (checkpoint incomplete) 	  54	   13.8
+log file switch completion			  54	    3.3
+log buffer space				   3	     .4
+log file sync					   1	      0
+######## corrida 2
+== E
+tiempo (s): 465.18
+cpu (s): 13.52
+physical reads: 22818
+redo size: 535661388
+espera por cambio de archivo de redo (s): 440.1
+log file switch (checkpoint incomplete) 	  55	  436.2
+direct path write temp				 736	    4.6
+log file switch completion			  55	    3.9
+direct path read temp				 736	     .1
+== F
+tiempo (s): 28.08
+cpu (s): 10.22
+physical reads: 0
+redo size: 535638280
+espera por cambio de archivo de redo (s): 17.8
+log file switch (checkpoint incomplete) 	  55	   14.4
+log file switch completion			  55	    3.3
+log buffer space				   4	     .1
+log file sync					   1	      0
+######## fin

@@ -1,0 +1,14 @@
+SET SERVEROUTPUT ON
+
+DECLARE
+  l_inicio PLS_INTEGER := DBMS_UTILITY.GET_TIME;
+  l_llamadas PLS_INTEGER := 0;
+BEGIN
+  FOR n IN (SELECT ID_PRODUCTO, NOMBRE, ID_CATEGORIA, PRECIO_LISTA FROM PRECIO_NUEVO) LOOP
+    PRECIOS.GUARDAR_UNO(n.ID_PRODUCTO, n.NOMBRE, n.ID_CATEGORIA, n.PRECIO_LISTA);
+    l_llamadas := l_llamadas + 1;
+  END LOOP;
+  COMMIT;
+  DBMS_OUTPUT.PUT_LINE('A una llamada por fila: ' || l_llamadas || ' llamadas en ' || (DBMS_UTILITY.GET_TIME - l_inicio) / 100 || ' s');
+END;
+/

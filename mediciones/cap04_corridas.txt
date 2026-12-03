@@ -1,0 +1,124 @@
+######## corrida 1
+== base
+tiempo (s): 0.01
+cpu (s): 0.00
+execute count: 47
+session logical reads: 374
+FOR implicito: 2000000 filas, total 1400716146.44, 2.33 s
+== A
+tiempo (s): 2.35
+cpu (s): 2.26
+execute count: 280
+session logical reads: 31277
+FOR implicito: 2000000 filas, total 1400716146.44, 8.28 s
+== A_nivel1
+tiempo (s): 8.29
+cpu (s): 8.28
+execute count: 7
+session logical reads: 2001654
+FETCH fila por fila: 2000000 filas, total 1400716146.44, 8.21 s
+== B
+tiempo (s): 8.21
+cpu (s): 8.22
+execute count: 7
+session logical reads: 2001669
+BULK COLLECT sin LIMIT: 2000000 filas, total 1400716146.44, 2.95 s
+== C
+tiempo (s): 3.08
+cpu (s): 3.08
+execute count: 16
+session logical reads: 10172
+BULK COLLECT LIMIT 10: 2000000 filas, total 1400716146.44, 2.76 s
+== D_10
+tiempo (s): 2.76
+cpu (s): 2.76
+execute count: 7
+session logical reads: 209277
+BULK COLLECT LIMIT 100: 2000000 filas, total 1400716146.44, 1.87 s
+== D_100
+tiempo (s): 1.89
+cpu (s): 1.88
+execute count: 7
+session logical reads: 30049
+BULK COLLECT LIMIT 1000: 2000000 filas, total 1400716146.44, 2.68 s
+== D_1000
+tiempo (s): 2.70
+cpu (s): 2.61
+execute count: 7
+session logical reads: 12119
+BULK COLLECT LIMIT 10000: 2000000 filas, total 1400716146.44, 2.59 s
+== D_10000
+tiempo (s): 2.61
+cpu (s): 2.62
+execute count: 7
+session logical reads: 10324
+BULK COLLECT LIMIT 100000: 2000000 filas, total 1400716146.44, 1.9 s
+== D_100000
+tiempo (s): 1.92
+cpu (s): 1.92
+execute count: 7
+session logical reads: 10144
+######## corrida 2
+== base
+tiempo (s): 0.00
+cpu (s): 0.00
+execute count: 3
+session logical reads: 15
+FOR implicito: 2000000 filas, total 1400716146.44, 1.42 s
+== A
+tiempo (s): 1.43
+cpu (s): 1.43
+execute count: 7
+session logical reads: 30049
+FOR implicito: 2000000 filas, total 1400716146.44, 8.11 s
+== A_nivel1
+tiempo (s): 8.11
+cpu (s): 8.12
+execute count: 7
+session logical reads: 2001654
+FETCH fila por fila: 2000000 filas, total 1400716146.44, 7.18 s
+== B
+tiempo (s): 7.19
+cpu (s): 7.18
+execute count: 7
+session logical reads: 2001669
+BULK COLLECT sin LIMIT: 2000000 filas, total 1400716146.44, 2.82 s
+== C
+tiempo (s): 2.94
+cpu (s): 2.94
+execute count: 7
+session logical reads: 10131
+BULK COLLECT LIMIT 10: 2000000 filas, total 1400716146.44, 2.09 s
+== D_10
+tiempo (s): 2.10
+cpu (s): 2.10
+execute count: 7
+session logical reads: 209277
+BULK COLLECT LIMIT 100: 2000000 filas, total 1400716146.44, 1.73 s
+== D_100
+tiempo (s): 1.73
+cpu (s): 1.74
+execute count: 7
+session logical reads: 30049
+BULK COLLECT LIMIT 1000: 2000000 filas, total 1400716146.44, 1.7 s
+== D_1000
+tiempo (s): 1.71
+cpu (s): 1.71
+execute count: 7
+session logical reads: 12119
+BULK COLLECT LIMIT 10000: 2000000 filas, total 1400716146.44, 1.9 s
+== D_10000
+tiempo (s): 1.90
+cpu (s): 1.91
+execute count: 7
+session logical reads: 10324
+BULK COLLECT LIMIT 100000: 2000000 filas, total 1400716146.44, 1.85 s
+== D_100000
+tiempo (s): 1.86
+cpu (s): 1.87
+execute count: 7
+session logical reads: 10144
+######## salida con NOTFOUND y con COUNT
+Con EXIT WHEN %NOTFOUND: 1998000 filas procesadas
+Con EXIT WHEN COUNT = 0: 2000000 filas procesadas
+######## fin

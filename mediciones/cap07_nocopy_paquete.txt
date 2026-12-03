@@ -1,0 +1,17 @@
+
+Table truncated.
+
+
+Table truncated.
+
+
+Table truncated.
+
+IN OUT: 200 llamadas en 9.05 s
+IN OUT NOCOPY: 200 llamadas en 0 s
+Sin NOCOPY, despues del error el primer elemento vale 1
+Con NOCOPY, despues del error el primer elemento vale -1
+IN OUT: 200 llamadas en 7.38 s
+IN OUT NOCOPY: 200 llamadas en 0 s
+Sin NOCOPY, despues del error el primer elemento vale 1
+Con NOCOPY, despues del error el primer elemento vale -1
